@@ -106,4 +106,16 @@ mod tests {
         assert_eq!(display.diagram_mode, DiagramDisplayMode::Pinned);
         assert_eq!(display.diff_mode, DiffDisplayMode::FullInline);
     }
+
+    #[test]
+    fn cross_provider_failover_aliases_off_to_manual() {
+        use crate::{CrossProviderFailoverMode, ProviderConfig};
+        let cfg: ProviderConfig = serde_json::from_str(r#"{"cross_provider_failover": "off"}"#).unwrap();
+        assert_eq!(cfg.cross_provider_failover, CrossProviderFailoverMode::Manual);
+
+        let cfg_disabled: ProviderConfig = serde_json::from_str(r#"{"cross_provider_failover": "disabled"}"#).unwrap();
+        assert_eq!(cfg_disabled.cross_provider_failover, CrossProviderFailoverMode::Manual);
+
+        assert_eq!(CrossProviderFailoverMode::parse("off"), Some(CrossProviderFailoverMode::Manual));
+    }
 }
